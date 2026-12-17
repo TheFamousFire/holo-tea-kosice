@@ -1,0 +1,65 @@
+.hero .drink{will-change:transform}
+.stars{left:87%;top:58%;width:4.5vw}
+#play{position:absolute;top:66%;right:14%;width:clamp(98px,10vw,18svh);padding:0;display:block;rotate:7deg;border:none;background:none;transition:rotate .35s,scale .35s}
+#play img{display:block;width:100%;animation:hop 4s infinite ease-in-out;filter:drop-shadow(0 5px 0 #450b2a25)}
+#play b{position:absolute;top:60%;left:89%;width:max-content;font:700 clamp(21px,2.1vw,48px)/1 Pen;rotate:-20deg}
+#play:hover{rotate:-9deg;scale:1.13}
+@keyframes hop{0%,22%,40%,100%{translate:0;rotate:0deg}28%{translate:0 -8%;rotate:-5deg}34%{translate:0;rotate:3deg}}
+.minis{display:flex;align-items:center;gap:6px}
+.pager .minis button{width:clamp(43px,4vw,85px);height:auto;aspect-ratio:1;border:2px solid transparent;background:#ffffff4d;box-shadow:none}
+.minis img{width:105%;pointer-events:none;transition:.35s}
+.pager .minis [aria-pressed=true]{border-color:var(--ink);background:#fff8df;box-shadow:0 3px var(--ink)}
+.minis [aria-pressed=true] img,.minis button:hover img{transform:translateY(-13%) scale(1.19) rotate(-8deg)}
+.pager{gap:12px}
+#tea{padding-block:6vw}
+#tea>div:first-child{min-width:0}
+#tea h2{letter-spacing:-.07em}
+#tea label{font-size:15px;font-weight:800}
+#mix{max-width:470px;border:2px solid var(--ink);border-radius:16px;cursor:pointer}
+#flavors{margin:22px 0}
+#flavors button{display:inline-flex;gap:7px;align-items:center;padding:11px 15px}
+#flavors button:before{content:'';width:14px;height:14px;background:#d67b35;box-shadow:inset -2px -3px 4px #33112233,inset 2px 2px 3px #ffffff90;border-radius:100%}
+#flavors button:nth-child(2):before{background:#89ba3c}#flavors button:nth-child(3):before{background:#ba8bdb}#flavors button:nth-child(4):before{background:#ffcf47}#flavors button:nth-child(5):before{background:#813d28}#flavors button:nth-child(6):before{background:#ffe5b8}
+.mixActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mixActions button{padding:12px 18px;font-size:15px;gap:7px}
+#shake{background:var(--lime);border:2px solid;box-shadow:0 3px var(--ink)}
+#shake:hover svg{rotate:180deg;transition:rotate .45s}
+#choice{margin:26px 0 15px;font-size:clamp(23px,2.1vw,45px)}
+.mixNote{display:block;margin-top:14px;font-size:13px}
+#arcade{padding:0;border:3px solid var(--ink);width:min(94vw,480px,69svh);max-height:96svh;background:#fff8de;box-shadow:0 7px var(--ink);color:var(--ink);overflow:hidden}
+.scoreline,.gameFoot{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900;padding:14px 18px}
+.scoreline{padding-right:65px;height:62px}
+.scoreline span{font-size:16px}
+.gameFoot button{padding:8px 14px;font-size:14px}
+.gameFoot button:disabled{opacity:.5}
+.gameField{position:relative;background:radial-gradient(ellipse,#ffe2cb,#ff8cb4);border-block:2px solid}
+#game{width:100%;height:auto;touch-action:none;cursor:crosshair;outline:none}
+#gameIntro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:12px 6%;background:radial-gradient(ellipse,#ffe2cb,#ff8cb4)}
+#gameIntro img{height:34%;max-width:48%}
+#gameIntro h2{font-size:clamp(34px,6svh,56px);margin-top:5px}
+#gameIntro p{font-size:clamp(14px,1.9svh,18px);font-weight:600;line-height:1.35;margin:12px 0 17px}
+#gameIntro #endScore{font-size:22px;font-weight:900;margin:9px 0 0}
+#endScore:empty{display:none}
+#startGame{background:var(--lime);color:var(--ink);border:2px solid;box-shadow:0 3px var(--ink);padding:12px 20px}
+body:has(dialog[open]){overflow:hidden}
+@media(min-width:741px) and (max-width:1000px){.pager{gap:6px}.pager .minis button{width:36px}.minis{gap:3px}#play{right:12%}.stars{top:57%}}
+@media(max-width:740px){
+#play{width:min(18vw,10svh);left:5%;top:15%;rotate:-12deg}
+#play b{font-size:min(5.5vw,3svh);top:22%;rotate:1deg;left:103%}
+.marks{left:76%;top:13%;rotate:40deg;width:9vw}
+.stars{top:72%;left:86%;width:7vw}
+.pager,.minis{gap:5px}
+.pager>button,.pager .minis button{width:min(10vw,44px);height:auto;aspect-ratio:1}
+#sound b{font-size:12px;margin-left:4px}
+#tea{padding:52px 5vw 84px}
+#flavors button,.mixActions button{font-size:14px;padding:10px 12px}
+#tea .model{width:min(81vw,420px)}
+#arcade{width:min(94vw,64svh)}
+.scoreline{font-size:13px;padding-left:13px;padding-right:60px}
+}
+@media(max-width:360px){#gameIntro img{height:23%}#sound b{display:none}.minis{gap:3px}.scoreline{padding-left:9px}}
+@media(max-height:560px){#arcade{width: min(94vw,580px)}.gameField{height:calc(94svh - 104px)}#game{height:100%;width:auto;max-width:100%}.scoreline,.gameFoot{height:48px}#gameIntro img{display:none}#gameIntro p{margin:5px}#arcade .close{top:3px}}
+.hero{overflow:clip}
+#gameIntro[hidden]{display:none!important}
+body:has(dialog[open]) :is(.hero,.strip,#tea,#foto) *{animation-play-state:paused!important}
+@media(max-width:740px) and (max-height:700px){#play{width:min(14vw,8svh);top:14%}}
